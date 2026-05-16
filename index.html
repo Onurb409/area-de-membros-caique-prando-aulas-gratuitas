@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área de Membros · Caíque Prando</title>
+  <meta name="description" content="Assista gratuitamente aos conteúdos preparados por Caíque Prando para ajudar você a compreender padrões emocionais, autoestima, relacionamentos e identidade.">
+  <meta property="og:title" content="Área de Membros · Caíque Prando">
+  <meta property="og:description" content="Conteúdo exclusivo gratuito em uma experiência premium para acompanhar as 5 etapas do programa de Caíque Prando.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0A0A0A;
+      --color-bg-elevated: #141414;
+      --color-bg-card: #1C1C1C;
+      --color-bg-card-hover: #242424;
+      --color-border: #2A2A2A;
+      --color-border-hover: #3A3A3A;
+      --color-text-primary: #F0F0EB;
+      --color-text-secondary: #999990;
+      --color-text-muted: #555550;
+      --color-accent: #C8A97E;
+      --color-accent-glow: rgba(200,169,126,0.15);
+      --color-progress-bg: #2A2A2A;
+      --color-progress-fill: #C8A97E;
+      --color-completed: rgba(200,169,126,0.2);
+      --color-completed-border: rgba(200,169,126,0.5);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui: 'DM Sans', sans-serif;
+      --container-max: 1100px;
+      --player-max: 900px;
+      --transition-base: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body[data-view="player"] .navbar-back {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    body[data-view="home"] .navbar-back {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-8px);
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-border-hover);
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0) 100%);
+    }
+
+    .navbar {
+      max-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      gap: 24px;
+    }
+
+    .navbar-left,
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .navbar-left {
+      gap: 14px;
+    }
+
+    .navbar-right {
+      gap: 12px;
+    }
+
+    .navbar-back {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .navbar-back:hover {
+      color: var(--color-text-primary);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text-primary);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--color-border);
+      margin: 0 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .navbar-progress-text {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--color-accent);
+      background: transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .progress-dot.is-complete {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    main {
+      min-height: 100vh;
+    }
+
+    .app-view {
+      display: none;
+      opacity: 0;
+    }
+
+    .app-view.view-active {
+      display: block;
+      animation: viewFade 0.3s ease forwards;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    .player-container {
+      max-width: var(--player-max);
+      margin: 0 auto;
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+
+    .grain {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grain > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 48px;
+      background: var(--color-bg);
+    }
+
+    .hero-layout {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding-right: 180px;
+    }
+
+    .hero-copy {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero-media {
+      position: relative;
+      flex: 0 0 auto;
+      width: 380px;
+      height: 480px;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #1A1A1A;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .hero-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--color-text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    #hero-photo[src=""] + .hero-photo-placeholder,
+    #hero-photo:not([src]) + .hero-photo-placeholder {
+      display: flex;
+    }
+
+    #hero-photo[src=""],
+    #hero-photo:not([src]) {
+      opacity: 0;
+    }
+
+    .hero-label,
+    .section-label,
+    .player-etapa,
+    .cta-label,
+    .next-up-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-label,
+    .player-etapa {
+      color: var(--color-accent);
+    }
+
+    .hero-label {
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--color-text-primary);
+      max-width: 640px;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: 28px 0;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 540px;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+    }
+
+    .primary-button,
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 36px;
+      padding: 16px 36px;
+      background: var(--color-accent);
+      color: var(--color-bg);
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .primary-button:hover,
+    .cta-button:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .hero-note,
+    .cta-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .hero-decor {
+      position: absolute;
+      top: 50%;
+      right: 10%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 120px;
+      font-weight: 200;
+      line-height: 0.9;
+      color: var(--color-text-primary);
+      opacity: 0.04;
+      white-space: pre-line;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .progress-overview {
+      padding-top: 48px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-label,
+    .progress-count {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: var(--color-progress-bg);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      background: var(--color-progress-fill);
+      transition: width 0.6s ease;
+    }
+
+    .catalog {
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+
+    .section-label {
+      margin: 0 0 28px;
+      color: var(--color-text-muted);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .lesson-card {
+      width: 100%;
+      cursor: pointer;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+      text-align: left;
+      color: inherit;
+    }
+
+    .lesson-card:hover {
+      border-color: var(--color-border-hover);
+      background: var(--color-bg-card-hover);
+      transform: scale(1.03);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    .lesson-card.is-complete {
+      border-color: var(--color-completed-border);
+      background: var(--color-completed);
+    }
+
+    .lesson-card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background: var(--color-bg-elevated);
+    }
+
+    .lesson-card-thumb img,
+    .next-up-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .lesson-card:hover .thumb-overlay {
+      opacity: 1;
+    }
+
+    .play-icon {
+      width: 48px;
+      height: 48px;
+      color: #FFFFFF;
+    }
+
+    .fallback-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--color-accent);
+    }
+
+    .thumb-fallback,
+    .next-thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #1C1C1C;
+      color: var(--color-accent);
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      background: rgba(10,10,10,0.85);
+      color: var(--color-accent);
+      border-radius: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    .lesson-card.is-complete .thumb-badge {
+      display: inline-flex;
+    }
+
+    .lesson-card-content {
+      display: block;
+      overflow: visible;
+      padding: 14px 16px 18px 16px;
+    }
+
+    .lesson-etapa {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      white-space: nowrap;
+      overflow: visible;
+      max-width: none;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--color-text-primary);
+    }
+
+    .lesson-meta {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .final-cta-wrap {
+      padding-bottom: 100px;
+    }
+
+    .final-cta {
+      padding: 100px 48px;
+      background: var(--color-bg-elevated);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .final-cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-label {
+      color: var(--color-text-muted);
+      margin: 0 0 18px;
+    }
+
+    .cta-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--color-text-primary);
+      white-space: pre-line;
+    }
+
+    .cta-subtitle {
+      margin: 20px auto 36px;
+      max-width: 480px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+    }
+
+    .player-view {
+      padding-top: 64px;
+      background: var(--color-bg);
+    }
+
+    .player-video-shell {
+      width: 100%;
+      background: #000000;
+    }
+
+    .player-video-inner {
+      max-width: var(--player-max);
+      margin: 0 auto;
+      padding: 0;
+      background: #000000;
+    }
+
+    .player-video-frame {
+      width: 100%;
+      background: #000000;
+    }
+
+    .player-video-frame iframe {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+    }
+
+    .player-video-fallback {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0.58)),
+        var(--video-fallback-image, #000000);
+      background-size: cover;
+      background-position: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .player-video-fallback-inner {
+      max-width: 520px;
+    }
+
+    .player-video-fallback-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--color-text-primary);
+    }
+
+    .player-video-fallback-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+    }
+
+    .player-video-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 22px;
+      padding: 14px 28px;
+      border-radius: 2px;
+      background: var(--color-accent);
+      color: var(--color-bg);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .player-video-fallback-link:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .player-nav {
+      border-bottom: 1px solid var(--color-border);
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .player-nav-button {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: color 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .player-nav-button:hover:not(:disabled) {
+      color: var(--color-text-primary);
+    }
+
+    .player-nav-button.is-next {
+      color: var(--color-accent);
+    }
+
+    .player-nav-button.is-next:hover:not(:disabled) {
+      color: var(--color-text-primary);
+    }
+
+    .player-nav-button:disabled {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    .player-progress {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .player-progress-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .player-progress-lines {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .player-progress-line {
+      width: 20px;
+      height: 2px;
+      background: var(--color-border);
+      transition: background-color 0.25s ease;
+    }
+
+    .player-progress-line.is-complete {
+      background: var(--color-accent);
+    }
+
+    .player-meta {
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+
+    .player-etapa {
+      margin: 0 0 12px;
+    }
+
+    .player-title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--color-text-primary);
+      max-width: 700px;
+    }
+
+    .player-description {
+      margin: 0 0 36px;
+      max-width: 640px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+    }
+
+    .complete-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color var(--transition-base), color var(--transition-base), background-color var(--transition-base), transform 0.25s ease;
+    }
+
+    .complete-button:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .complete-button.is-complete {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background: rgba(200,169,126,0.08);
+    }
+
+    .next-up {
+      border-top: 1px solid var(--color-border);
+      padding-top: 40px;
+    }
+
+    .next-up-label {
+      margin: 0 0 18px;
+      color: var(--color-text-muted);
+    }
+
+    .next-up-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 500px;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      color: inherit;
+    }
+
+    .next-up-card:hover {
+      opacity: 0.75;
+    }
+
+    .next-up-thumb {
+      position: relative;
+      width: 120px;
+      height: 68px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--color-bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .next-up-info {
+      min-width: 0;
+    }
+
+    .next-up-etapa {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .next-up-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--color-text-primary);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      padding: 32px 48px;
+    }
+
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .footer-link {
+      transition: color 0.25s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .player-flash {
+      animation: playerFade 0.3s ease;
+    }
+
+    @keyframes viewFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes playerFade {
+      from {
+        opacity: 0.5;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (min-width: 600px) and (max-width: 899px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .player-container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .player-video-shell {
+        padding: 0 24px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .catalog-grid {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(200px, 1fr);
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 12px;
+        scroll-behavior: smooth;
+        padding-bottom: 8px;
+      }
+
+      .lesson-card {
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+
+      .player-video-shell {
+        padding: 0 48px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-layout {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding-right: 0;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .hero-media {
+        width: 100%;
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .navbar {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .navbar-left {
+        gap: 10px;
+      }
+
+      .brand-name {
+        font-size: 12px;
+      }
+
+      .brand-divider {
+        margin: 0 10px;
+      }
+
+      .brand-subtitle,
+      .navbar-back {
+        font-size: 10px;
+      }
+
+      .navbar-progress-text {
+        display: none;
+      }
+
+      .container,
+      .player-container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-title {
+        font-size: 38px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .hero-decor {
+        display: none;
+      }
+
+      .progress-row {
+        gap: 12px;
+      }
+
+      .progress-label,
+      .progress-count {
+        font-size: 11px;
+      }
+
+      .player-video-shell {
+        padding: 0;
+      }
+
+      .player-video-inner {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .player-nav {
+        gap: 10px;
+      }
+
+      .player-nav-button {
+        font-size: 10px;
+      }
+
+      .player-progress-label {
+        font-size: 10px;
+      }
+
+      .player-progress-line {
+        width: 16px;
+      }
+
+      .player-title {
+        font-size: 28px;
+      }
+
+      .player-video-fallback-title {
+        font-size: 28px;
+      }
+
+      .final-cta {
+        padding: 60px 20px;
+      }
+
+      .cta-title {
+        font-size: 30px;
+      }
+
+      .site-footer {
+        padding: 24px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body data-view="home">
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="navbar-left">
+        <button class="navbar-back" id="back-to-home" type="button" aria-label="Voltar para todas as aulas">← Todas as aulas</button>
+        <div class="navbar-brand">
+          <span class="brand-name">Caíque Prando</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-subtitle">Área de membros</span>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <span class="navbar-progress-text" id="navbar-progress-text">0 de 5 aulas</span>
+        <div class="progress-dots" id="navbar-progress-dots" aria-hidden="true">
+          <span class="progress-dot"></span>
+          <span class="progress-dot"></span>
+          <span class="progress-dot"></span>
+          <span class="progress-dot"></span>
+          <span class="progress-dot"></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-home" class="app-view">
+      <section class="hero grain" id="home-hero">
+        <div class="container">
+          <div class="hero-layout">
+            <div class="hero-copy reveal">
+              <span class="hero-label">Programa gratuito · 5 etapas · Caíque Prando</span>
+              <h1 class="hero-title">Conteúdo Exclusivo<br>Gratuito</h1>
+              <div class="hero-divider" aria-hidden="true"></div>
+              <p class="hero-subtitle">Assista gratuitamente aos conteúdos preparados para ajudar você a entender padrões emocionais que estão afetando sua autoestima, seus relacionamentos e sua identidade.</p>
+              <button class="primary-button" id="start-now" type="button" aria-label="Começar agora e assistir à primeira aula">Começar agora</button>
+              <div class="hero-note">Sem cadastro adicional · Assista no seu ritmo</div>
+            </div>
+            <div class="hero-media reveal">
+              <div class="hero-photo-wrap">
+                <img id="hero-photo" src="" alt="Caíque Prando" style="width:100%; height:100%; object-fit:cover; object-position:center top; border-radius:2px; display:block;">
+                <span class="hero-photo-placeholder">[Foto de Caíque Prando]</span>
+              </div>
+            </div>
+            <div class="hero-decor" aria-hidden="true">01
+—
+05</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="progress-overview">
+        <div class="container">
+          <div class="progress-row reveal">
+            <span class="progress-label">Seu progresso</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="home-progress-fill"></div>
+            </div>
+            <span class="progress-count" id="home-progress-text">0 de 5 concluídas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="programa">
+        <div class="container">
+          <p class="section-label reveal">Etapas do programa</p>
+          <div class="catalog-grid" id="catalog-grid" aria-label="Lista de aulas"></div>
+        </div>
+      </section>
+
+      <section class="final-cta-wrap">
+        <div class="final-cta grain">
+          <div class="final-cta-inner reveal">
+            <p class="cta-label">Próximo passo</p>
+            <h2 class="cta-title">Continue essa jornada
+ao vivo.</h2>
+            <p class="cta-subtitle">Entre no grupo exclusivo para acompanhar os próximos conteúdos e participar da aula especial ao vivo com Caíque Prando.</p>
+            <a class="cta-button" href="https://chat.whatsapp.com/IKdy5exPdQrGbXK8Yiv0ui" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo exclusivo do WhatsApp">Entrar no grupo exclusivo</a>
+            <div class="cta-note">Grupo oficial · Acesso imediato</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-player" class="app-view player-view">
+      <section class="player-video-shell">
+        <div class="player-video-inner">
+          <div class="player-video-frame player-flash" id="player-video"></div>
+        </div>
+      </section>
+
+      <section class="player-container">
+        <div class="player-nav player-flash" id="player-nav">
+          <button class="player-nav-button" id="prev-aula" type="button" aria-label="Ir para a aula anterior">← Aula anterior</button>
+          <div class="player-progress">
+            <div class="player-progress-label" id="player-progress-label">Etapa 1 de 5</div>
+            <div class="player-progress-lines" id="player-progress-lines" aria-hidden="true">
+              <span class="player-progress-line"></span>
+              <span class="player-progress-line"></span>
+              <span class="player-progress-line"></span>
+              <span class="player-progress-line"></span>
+              <span class="player-progress-line"></span>
+            </div>
+          </div>
+          <button class="player-nav-button is-next" id="next-aula" type="button" aria-label="Ir para a próxima aula">Próxima aula →</button>
+        </div>
+
+        <div class="player-meta player-flash" id="player-meta">
+          <p class="player-etapa" id="player-etapa">Etapa 1</p>
+          <h1 class="player-title" id="player-title"></h1>
+          <p class="player-description" id="player-description"></p>
+          <button class="complete-button" id="complete-button" type="button" aria-label="Marcar aula como concluída" aria-pressed="false">✓ Marcar como concluída</button>
+
+          <div class="next-up player-flash" id="next-up-section">
+            <p class="next-up-label">A seguir</p>
+            <button class="next-up-card" id="next-up-card" type="button" aria-label="Assistir à próxima aula">
+              <span class="next-up-thumb">
+                <img id="next-up-image" class="js-thumb" src="" alt="" loading="lazy">
+                <span class="next-thumb-fallback" aria-hidden="true">
+                  <svg class="fallback-icon" viewBox="0 0 32 32" fill="none">
+                    <path d="M12 9.5L23 16L12 22.5V9.5Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+              </span>
+              <span class="next-up-info">
+                <span class="next-up-etapa" id="next-up-etapa"></span>
+                <span class="next-up-title" id="next-up-title"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2025 Caíque Prando · Todos os direitos reservados</span>
+      <a class="footer-link" href="#" aria-label="Política de Privacidade">Política de Privacidade</a>
+    </div>
+  </footer>
+
+  <script>
+    const aulas = [
+      {
+        etapa: "ETAPA 1",
+        titulo: "Por que você se anula nas relações",
+        descricao: "Entenda o mecanismo por trás da autoanulação emocional — e por que ela parece amor, mas é, na verdade, medo disfarçado de entrega.",
+        youtubeId: "Dyy28EUnH-8",
+        thumbnail: "https://img.youtube.com/vi/Dyy28EUnH-8/maxresdefault.jpg",
+        thumbnailFallback: "https://img.youtube.com/vi/Dyy28EUnH-8/hqdefault.jpg"
+      },
+      {
+        etapa: "ETAPA 2",
+        titulo: "O medo de perder pessoas está destruindo sua identidade",
+        descricao: "Descubra como o medo de abandono molda escolhas, relacionamentos e a forma como você se vê — e por que segurar quem vai embora custa mais do que deixar ir.",
+        youtubeId: "2k6QDAf7myw",
+        thumbnail: "https://img.youtube.com/vi/2k6QDAf7myw/maxresdefault.jpg",
+        thumbnailFallback: "https://img.youtube.com/vi/2k6QDAf7myw/hqdefault.jpg"
+      },
+      {
+        etapa: "ETAPA 3",
+        titulo: "Os sinais da dependência emocional",
+        descricao: "Reconheça os padrões silenciosos — nos relacionamentos, nas amizades e no trabalho — que te impedem de ser quem você realmente é.",
+        youtubeId: "nn1AfjeB-RY",
+        thumbnail: "https://img.youtube.com/vi/nn1AfjeB-RY/maxresdefault.jpg",
+        thumbnailFallback: "https://img.youtube.com/vi/nn1AfjeB-RY/hqdefault.jpg"
+      },
+      {
+        etapa: "ETAPA 4",
+        titulo: "O primeiro passo para se tornar emocionalmente inabalável",
+        descricao: "Não se trata de virar frio ou distante. Trata-se de construir uma base interna tão sólida que você para de precisar de validação externa para se sentir inteiro.",
+        youtubeId: "Uj5MXyJzeb4",
+        thumbnail: "https://img.youtube.com/vi/Uj5MXyJzeb4/maxresdefault.jpg",
+        thumbnailFallback: "https://img.youtube.com/vi/Uj5MXyJzeb4/hqdefault.jpg"
+      },
+      {
+        etapa: "ETAPA 5",
+        titulo: "Posicionamento emocional: como parar de desaparecer",
+        descricao: "O conteúdo final da série. Como sair do padrão de invisibilidade e começar a ocupar espaço nas relações sem culpa e sem medo.",
+        youtubeId: "vkYHPjglpLc",
+        thumbnail: "https://img.youtube.com/vi/vkYHPjglpLc/maxresdefault.jpg",
+        thumbnailFallback: "https://img.youtube.com/vi/vkYHPjglpLc/hqdefault.jpg"
+      }
+    ];
+
+    const state = {
+      aulas,
+      currentAula: 0,
+      completed: new Set()
+    };
+
+    let currentView = "home";
+    let revealObserver = null;
+
+    const catalogGrid = document.getElementById("catalog-grid");
+    const homeView = document.getElementById("view-home");
+    const playerView = document.getElementById("view-player");
+    const navbarProgressText = document.getElementById("navbar-progress-text");
+    const homeProgressText = document.getElementById("home-progress-text");
+    const homeProgressFill = document.getElementById("home-progress-fill");
+    const navbarDots = Array.from(document.querySelectorAll("#navbar-progress-dots .progress-dot"));
+    const playerLines = Array.from(document.querySelectorAll("#player-progress-lines .player-progress-line"));
+    const playerVideo = document.getElementById("player-video");
+    const playerProgressLabel = document.getElementById("player-progress-label");
+    const playerEtapa = document.getElementById("player-etapa");
+    const playerTitle = document.getElementById("player-title");
+    const playerDescription = document.getElementById("player-description");
+    const completeButton = document.getElementById("complete-button");
+    const prevAulaButton = document.getElementById("prev-aula");
+    const nextAulaButton = document.getElementById("next-aula");
+    const nextUpSection = document.getElementById("next-up-section");
+    const nextUpCard = document.getElementById("next-up-card");
+    const nextUpImage = document.getElementById("next-up-image");
+    const nextUpEtapa = document.getElementById("next-up-etapa");
+    const nextUpTitle = document.getElementById("next-up-title");
+    const startNowButton = document.getElementById("start-now");
+    const backToHomeButton = document.getElementById("back-to-home");
+
+    function initState() {
+      try {
+        const saved = localStorage.getItem("caique_progress");
+        if (!saved) {
+          state.completed = new Set();
+          return;
+        }
+        const parsed = JSON.parse(saved);
+        state.completed = new Set(Array.isArray(parsed) ? parsed.filter((value) => Number.isInteger(value) && value >= 0 && value < state.aulas.length) : []);
+      } catch (error) {
+        state.completed = new Set();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("caique_progress", JSON.stringify(Array.from(state.completed)));
+      } catch (error) {
+      }
+    }
+
+    function updateHash(hash) {
+      const nextHash = hash.startsWith("#") ? hash : `#${hash}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, "", nextHash);
+      }
+    }
+
+    function showView(viewName, syncHash = true) {
+      currentView = viewName;
+      document.body.dataset.view = viewName;
+      homeView.classList.remove("view-active");
+      playerView.classList.remove("view-active");
+
+      if (viewName === "home") {
+        homeView.classList.add("view-active");
+        if (syncHash) {
+          updateHash("#home");
+        }
+      } else {
+        playerView.classList.add("view-active");
+        if (syncHash) {
+          updateHash(`#aula-${state.currentAula + 1}`);
+        }
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function buildCatalog() {
+      catalogGrid.innerHTML = state.aulas.map((aula, index) => `
+        <button class="lesson-card reveal" type="button" data-card-index="${index}" aria-label="Abrir ${aula.etapa}: ${aula.titulo}">
+          <span class="lesson-card-thumb">
+            <img class="js-thumb" data-thumb-index="${index}" data-thumb-primary="${aula.thumbnail}" data-thumb-fallback="${aula.thumbnailFallback}" data-thumb-stage="primary" src="${aula.thumbnail}" alt="${aula.titulo}" loading="lazy">
+            <span class="thumb-fallback" aria-hidden="true">
+              <svg class="fallback-icon" viewBox="0 0 32 32" fill="none">
+                <path d="M12 9.5L23 16L12 22.5V9.5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="thumb-overlay" aria-hidden="true">
+              <svg class="play-icon" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23.5" stroke="currentColor" opacity="0.35"></circle>
+                <path d="M19 15L33 24L19 33V15Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="thumb-badge">✓ Concluída</span>
+          </span>
+          <span class="lesson-card-content">
+            <span class="lesson-etapa">${aula.etapa}</span>
+            <span class="lesson-title">${aula.titulo}</span>
+            <span class="lesson-meta">Aula gratuita · Caíque Prando</span>
+          </span>
+        </button>
+      `).join("");
+
+      Array.from(catalogGrid.querySelectorAll(".lesson-card")).forEach((card) => {
+        card.addEventListener("click", () => {
+          const index = Number(card.dataset.cardIndex);
+          goToAula(index);
+        });
+      });
+    }
+
+    function renderHome() {
+      const completedCount = state.completed.size;
+      const progressPercentage = (completedCount / state.aulas.length) * 100;
+
+      navbarProgressText.textContent = `${completedCount} de ${state.aulas.length} aulas`;
+      homeProgressText.textContent = `${completedCount} de ${state.aulas.length} concluídas`;
+      homeProgressFill.style.width = `${progressPercentage}%`;
+
+      navbarDots.forEach((dot, index) => {
+        dot.classList.toggle("is-complete", state.completed.has(index));
+      });
+
+      Array.from(catalogGrid.querySelectorAll(".lesson-card")).forEach((card) => {
+        const index = Number(card.dataset.cardIndex);
+        card.classList.toggle("is-complete", state.completed.has(index));
+      });
+    }
+
+    function flashPlayerElements() {
+      [playerVideo, document.getElementById("player-nav"), document.getElementById("player-meta")].forEach((element) => {
+        element.classList.remove("player-flash");
+        void element.offsetWidth;
+        element.classList.add("player-flash");
+      });
+    }
+
+    function getEmbedBaseUrl() {
+      return "https://www.youtube-nocookie.com/embed";
+    }
+
+    function getYouTubeEmbedUrl(aula) {
+      const params = new URLSearchParams({
+        rel: "0",
+        modestbranding: "1",
+        playsinline: "1",
+        enablejsapi: "0"
+      });
+
+      return `${getEmbedBaseUrl()}/${aula.youtubeId}?${params.toString()}`;
+    }
+
+    function renderPlayer() {
+      const aula = state.aulas[state.currentAula];
+      const isComplete = state.completed.has(state.currentAula);
+      const previousIndex = state.currentAula - 1;
+      const nextIndex = state.currentAula + 1;
+      const nextAula = state.aulas[nextIndex];
+
+      playerVideo.innerHTML = `
+        <iframe
+          src="${getYouTubeEmbedUrl(aula)}"
+          title="Vídeo da ${aula.etapa.toLowerCase()}: ${aula.titulo}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      `;
+
+      playerProgressLabel.textContent = `Etapa ${state.currentAula + 1} de ${state.aulas.length}`;
+      playerEtapa.textContent = aula.etapa;
+      playerTitle.textContent = aula.titulo;
+      playerDescription.textContent = aula.descricao;
+
+      completeButton.classList.toggle("is-complete", isComplete);
+      completeButton.textContent = isComplete ? "✓ Aula concluída" : "✓ Marcar como concluída";
+      completeButton.setAttribute("aria-pressed", String(isComplete));
+      completeButton.setAttribute("aria-label", isComplete ? "Desmarcar aula como concluída" : "Marcar aula como concluída");
+
+      prevAulaButton.disabled = previousIndex < 0;
+      nextAulaButton.disabled = nextIndex >= state.aulas.length;
+      prevAulaButton.setAttribute("aria-disabled", String(previousIndex < 0));
+      nextAulaButton.setAttribute("aria-disabled", String(nextIndex >= state.aulas.length));
+
+      playerLines.forEach((line, index) => {
+        line.classList.toggle("is-complete", state.completed.has(index));
+      });
+
+      navbarDots.forEach((dot, index) => {
+        dot.classList.toggle("is-complete", state.completed.has(index));
+      });
+
+      if (nextAula) {
+        nextUpSection.style.display = "block";
+        nextUpImage.dataset.thumbPrimary = nextAula.thumbnail;
+        nextUpImage.dataset.thumbFallback = nextAula.thumbnailFallback;
+        nextUpImage.dataset.thumbStage = "primary";
+        nextUpImage.src = nextAula.thumbnail;
+        nextUpImage.alt = nextAula.titulo;
+        nextUpEtapa.textContent = nextAula.etapa;
+        nextUpTitle.textContent = nextAula.titulo;
+      } else {
+        nextUpSection.style.display = "none";
+        nextUpImage.removeAttribute("src");
+        nextUpImage.alt = "";
+        nextUpEtapa.textContent = "";
+        nextUpTitle.textContent = "";
+      }
+
+      initCardFallback();
+      flashPlayerElements();
+    }
+
+    function markComplete(index) {
+      if (state.completed.has(index)) {
+        state.completed.delete(index);
+      } else {
+        state.completed.add(index);
+      }
+      saveState();
+      renderHome();
+      renderPlayer();
+    }
+
+    function goToAula(index, syncHash = true) {
+      if (index < 0 || index >= state.aulas.length) {
+        return;
+      }
+      state.currentAula = index;
+      renderPlayer();
+      showView("player", false);
+      if (syncHash) {
+        updateHash(`#aula-${index + 1}`);
+      }
+    }
+
+    function handleThumbError(image) {
+      const primary = image.dataset.thumbPrimary || "";
+      const fallbackSrc = image.dataset.thumbFallback || "";
+      const stage = image.dataset.thumbStage || "primary";
+      const fallback = image.parentElement.querySelector(".thumb-fallback, .next-thumb-fallback");
+
+      if (stage === "primary" && fallbackSrc && image.src !== fallbackSrc) {
+        image.dataset.thumbStage = "fallback";
+        image.src = fallbackSrc;
+        return;
+      }
+
+      image.dataset.thumbStage = stage === "primary" && primary ? "fallback" : "placeholder";
+      image.style.display = "none";
+      if (fallback) {
+        fallback.style.display = "flex";
+      }
+    }
+
+    function initCardFallback() {
+      document.querySelectorAll(".js-thumb").forEach((image) => {
+        if (image.dataset.fallbackBound === "true") {
+          if (image.complete && image.naturalWidth === 0) {
+            handleThumbError(image);
+          }
+          return;
+        }
+        image.dataset.fallbackBound = "true";
+        image.addEventListener("error", () => handleThumbError(image));
+        image.addEventListener("load", () => {
+          image.dataset.thumbStage = image.currentSrc.includes("/hqdefault.jpg") ? "fallback" : "primary";
+          image.style.display = "block";
+          const fallback = image.parentElement.querySelector(".thumb-fallback, .next-thumb-fallback");
+          if (fallback) {
+            fallback.style.display = "none";
+          }
+        });
+
+        if (image.complete && image.naturalWidth === 0) {
+          handleThumbError(image);
+        }
+      });
+    }
+
+    function initScrollReveal() {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = Array.from(homeView.querySelectorAll(".reveal"));
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      if (reducedMotion) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          const parent = entry.target.parentElement;
+          const siblings = parent ? Array.from(parent.children).filter((element) => element.classList && element.classList.contains("reveal")) : [entry.target];
+          const index = Math.max(siblings.indexOf(entry.target), 0);
+          entry.target.style.transitionDelay = `${index * 80}ms`;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    }
+
+    function routeFromHash() {
+      const hash = window.location.hash.replace("#", "").trim().toLowerCase();
+
+      if (!hash || hash === "home") {
+        showView("home", false);
+        return;
+      }
+
+      const match = hash.match(/^aula-(\d)$/);
+      if (match) {
+        const index = Number(match[1]) - 1;
+        if (index >= 0 && index < state.aulas.length) {
+          goToAula(index, false);
+          return;
+        }
+      }
+
+      showView("home", false);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      buildCatalog();
+      initState();
+      renderHome();
+      renderPlayer();
+      initCardFallback();
+      initScrollReveal();
+      routeFromHash();
+
+      startNowButton.addEventListener("click", () => goToAula(0));
+      backToHomeButton.addEventListener("click", () => showView("home"));
+      completeButton.addEventListener("click", () => markComplete(state.currentAula));
+      prevAulaButton.addEventListener("click", () => goToAula(state.currentAula - 1));
+      nextAulaButton.addEventListener("click", () => goToAula(state.currentAula + 1));
+      nextUpCard.addEventListener("click", () => goToAula(state.currentAula + 1));
+      window.addEventListener("hashchange", routeFromHash);
+      document.querySelector(".footer-link").addEventListener("click", (event) => event.preventDefault());
+    });
+  </script>
+</body>
+</html>
