@@ -464,14 +464,56 @@
       color: var(--color-text-muted);
     }
 
+    .catalog-rail {
+      position: relative;
+    }
+
     .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0 64px 8px 64px;
+    }
+
+    .catalog-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .catalog-scroll-button.is-prev {
+      left: 0;
+      right: auto;
+      justify-content: flex-start;
+      padding-left: 12px;
+      padding-right: 0;
+      background: linear-gradient(to right, #0A0A0A 60%, transparent);
+    }
+
+    .catalog-scroll-button {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(to left, #0A0A0A 60%, transparent);
+      width: 64px;
+      height: 100%;
+      border: none;
+      cursor: pointer;
+      color: #C8A97E;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      z-index: 2;
     }
 
     .lesson-card {
-      width: 100%;
+      flex: 0 0 372px;
+      width: 372px;
       cursor: pointer;
       border-radius: 4px;
       overflow: hidden;
@@ -985,8 +1027,12 @@
 
     @media (min-width: 600px) and (max-width: 899px) {
       .catalog-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        gap: 10px;
+      }
+
+      .lesson-card {
+        flex-basis: 320px;
+        width: 320px;
       }
 
       .hero-title {
@@ -1005,17 +1051,12 @@
 
     @media (min-width: 900px) {
       .catalog-grid {
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(200px, 1fr);
-        overflow-x: auto;
-        overflow-y: hidden;
         gap: 12px;
-        scroll-behavior: smooth;
-        padding-bottom: 8px;
       }
 
       .lesson-card {
-        min-width: 0;
+        flex-basis: 372px;
+        width: 372px;
         scroll-snap-align: start;
       }
 
@@ -1042,6 +1083,26 @@
     }
 
     @media (max-width: 599px) {
+      .catalog-grid {
+        gap: 8px;
+        padding-right: 52px;
+        padding-left: 52px;
+      }
+
+      .catalog-scroll-button {
+        width: 52px;
+        padding-right: 10px;
+      }
+
+      .catalog-scroll-button.is-prev {
+        padding-left: 10px;
+      }
+
+      .lesson-card {
+        flex-basis: 280px;
+        width: 280px;
+      }
+
       .navbar {
         padding: 0 16px;
         gap: 12px;
@@ -1217,7 +1278,11 @@
       <section class="catalog" id="programa">
         <div class="container">
           <p class="section-label reveal">Etapas do programa</p>
-          <div class="catalog-grid" id="catalog-grid" aria-label="Lista de aulas"></div>
+          <div class="catalog-rail reveal">
+            <button class="catalog-scroll-button is-prev" id="catalog-scroll-prev" type="button" aria-label="Ver aulas anteriores">‹</button>
+            <div class="catalog-grid" id="catalog-grid" aria-label="Lista de aulas"></div>
+            <button class="catalog-scroll-button" id="catalog-scroll-next" type="button" aria-label="Ver mais aulas">›</button>
+          </div>
         </div>
       </section>
 
@@ -1347,6 +1412,8 @@ ao vivo.</h2>
     let revealObserver = null;
 
     const catalogGrid = document.getElementById("catalog-grid");
+    const catalogScrollPrev = document.getElementById("catalog-scroll-prev");
+    const catalogScrollNext = document.getElementById("catalog-scroll-next");
     const homeView = document.getElementById("view-home");
     const playerView = document.getElementById("view-player");
     const navbarProgressText = document.getElementById("navbar-progress-text");
@@ -1685,6 +1752,12 @@ ao vivo.</h2>
 
       startNowButton.addEventListener("click", () => goToAula(0));
       backToHomeButton.addEventListener("click", () => showView("home"));
+      catalogScrollPrev.addEventListener("click", () => {
+        catalogGrid.scrollBy({ left: -280, behavior: "smooth" });
+      });
+      catalogScrollNext.addEventListener("click", () => {
+        catalogGrid.scrollBy({ left: 280, behavior: "smooth" });
+      });
       completeButton.addEventListener("click", () => markComplete(state.currentAula));
       prevAulaButton.addEventListener("click", () => goToAula(state.currentAula - 1));
       nextAulaButton.addEventListener("click", () => goToAula(state.currentAula + 1));
