@@ -290,41 +290,68 @@
     .hero-media {
       position: relative;
       flex: 0 0 auto;
-      width: 380px;
-      height: 480px;
+      width: 400px;
+      height: 520px;
     }
 
     .hero-photo-wrap {
       position: relative;
       width: 100%;
       height: 100%;
-      background: #1A1A1A;
-      border: 1px solid var(--color-border);
+      background: none;
+      border: none;
       border-radius: 2px;
       overflow: hidden;
     }
 
-    .hero-photo-placeholder {
+    .hero-photo-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transform: scale(1.045);
+      transform-origin: center top;
+    }
+
+    .hero-photo-fade {
       position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--color-text-muted);
-      letter-spacing: 0.02em;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    #hero-photo[src=""] + .hero-photo-placeholder,
-    #hero-photo:not([src]) + .hero-photo-placeholder {
-      display: flex;
+    .hero-photo-fade-bottom {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to top, var(--color-bg) 0%, transparent 100%);
     }
 
-    #hero-photo[src=""],
-    #hero-photo:not([src]) {
-      opacity: 0;
+    .hero-photo-fade-left {
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 40%;
+      background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
+    }
+
+    .hero-photo-fade-right {
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 25%;
+      background: linear-gradient(to left, var(--color-bg) 0%, transparent 100%);
+    }
+
+    .hero-photo-fade-top {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 25%;
+      background: linear-gradient(to bottom, var(--color-bg) 0%, transparent 100%);
     }
 
     .hero-label,
@@ -1102,7 +1129,12 @@
 
       .hero-media {
         width: 100%;
-        height: 240px;
+        height: 340px;
+      }
+
+      .hero-photo-wrap img {
+        transform: none;
+        object-position: center 8%;
       }
     }
 
@@ -1276,8 +1308,15 @@
             </div>
             <div class="hero-media reveal">
               <div class="hero-photo-wrap">
-                <img id="hero-photo" src="" alt="Caíque Prando" style="width:100%; height:100%; object-fit:cover; object-position:center top; border-radius:2px; display:block;">
-                <span class="hero-photo-placeholder">[Foto de Caíque Prando]</span>
+                <img 
+                  src="caique-hero.jpg" 
+                  alt="Caíque Prando"
+                  style="width:100%; height:100%; object-fit:cover; object-position: center top; display:block;"
+                >
+                <div class="hero-photo-fade hero-photo-fade-bottom"></div>
+                <div class="hero-photo-fade hero-photo-fade-left"></div>
+                <div class="hero-photo-fade hero-photo-fade-right"></div>
+                <div class="hero-photo-fade hero-photo-fade-top"></div>
               </div>
             </div>
             <div class="hero-decor" aria-hidden="true">01
